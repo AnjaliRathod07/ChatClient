@@ -37,7 +37,7 @@ public class OrderTools {
     public String searchProduct(
             @ToolParam(description = "Product name or keyword to search for, e.g. Keyboard or Earbuds") String keyword) {
        System.out.println(">>AI called searchproduct()"+ keyword);
-        List<Product>products=productRepository.findbynamecontaining(keyword);
+        List<Product>products=productRepository.findByNameContainingIgnoreCase(keyword);
         if(products.isEmpty()){
             return "No Product Found"+ keyword;
         }
