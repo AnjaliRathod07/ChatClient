@@ -49,3 +49,24 @@ An agentic e-commerce customer support assistant built with **Java 21**, **Sprin
                                     |  - SPRING_AI_CHAT_    |
                                     |    MEMORY             |
                                     +-----------------------+
+## Project Structure
+
+shopsphere-ai/
+├── pom.xml
+└── src/main/
+    ├── java/com/chatClient/
+    │   ├── ChatClientApplication.java          # Application entry point & sample data loader
+    │   ├── Controller/
+    │   │   ├── ChatController.java             # REST endpoint & ChatClient advisor wiring
+    │   │   └── GlobalExceptionHandler.java     # @RestControllerAdvice JSON error responses
+    │   ├── config/
+    │   │   └── RagConfig.java                  # DocumentRetriever bean for store-policies.txt
+    │   ├── entity/                             # Product & Order JPA entities
+    │   ├── repository/                         # Spring Data JPA repositories
+    │   └── tool/
+    │       └── OrderTools.java                 # @Tool methods for catalog & order lifecycle
+    └── resources/
+        ├── application.properties              # Gemini, MySQL, JPA & Virtual Thread config
+        ├── store-policies.txt                  # RAG knowledge base (Returns, Cancellations, Shipping)
+        └── static/
+            └── index.html                      # Interactive browser chat UI
